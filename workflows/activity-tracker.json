@@ -1,0 +1,158 @@
+{
+  "name": "Personal AI Assistent - Activity Tracker",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "86a56b5f-3829-400b-9ba8-7d929a91c5d0",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "d8a29223-c2ca-4233-82c1-3729e97240ad",
+              "name": "activity",
+              "value": "ucenje spanskog",
+              "type": "string"
+            },
+            {
+              "id": "8dfd58d0-b94c-47a6-b29b-9aff0b30fc30",
+              "name": "category",
+              "value": "jezici",
+              "type": "string"
+            },
+            {
+              "id": "e05c6415-621e-4942-a19f-c03c1a79153c",
+              "name": "duration_minutes",
+              "value": 60,
+              "type": "number"
+            },
+            {
+              "id": "5949d040-0a0e-469f-97ce-816c970a71c0",
+              "name": "completed",
+              "value": true,
+              "type": "boolean"
+            },
+            {
+              "id": "69a57066-fb88-4b1c-b977-432d883c6728",
+              "name": "date",
+              "value": "={{ $now.toISODate() }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        224,
+        0
+      ],
+      "id": "8a6a2e1d-6395-4cac-9d4d-faab86a88c42",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "jsCode": "const items = $input.all();\n\nreturn items.map(item => {\n  const data = item.json;\n\n  return {\n    json: {\n      ...data,\n      duration_hours: data.duration_minutes / 60,\n      message: `Evidentirano: ${data.activity} - ${data.duration_minutes} minuta.`\n    }\n  };\n});"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        448,
+        0
+      ],
+      "id": "8f594a39-17a7-4c33-9607-09b4c3029c20",
+      "name": "Code in JavaScript"
+    },
+    {
+      "parameters": {
+        "tableId": "activities",
+        "fieldsUi": {
+          "fieldValues": [
+            {
+              "fieldId": "activity",
+              "fieldValue": "={{ $json.activity }}"
+            },
+            {
+              "fieldId": "category",
+              "fieldValue": "={{ $json.category }}"
+            },
+            {
+              "fieldId": "duration_minutes",
+              "fieldValue": "={{ $json.duration_minutes }}"
+            },
+            {
+              "fieldId": "completed",
+              "fieldValue": "={{ $json.completed }}"
+            },
+            {
+              "fieldId": "date",
+              "fieldValue": "={{ $json.date }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        672,
+        0
+      ],
+      "id": "e324cc5e-d4ba-4afe-b56f-255ad73ca3ae",
+      "name": "Create a row",
+      
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "Create a row",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  
+  "nodeGroups": [],
+  "tags": []
+}
