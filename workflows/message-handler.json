@@ -1,0 +1,130 @@
+{
+  "name": "Personal AI Assistant - Message Handler",
+  "nodes": [
+    {
+      "parameters": {
+        "updates": [
+          "message"
+        ],
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegramTrigger",
+      "typeVersion": 1.5,
+      "position": [
+        0,
+        0
+      ],
+      "name": "Telegram Trigger",
+      "webhookId": "15a98697-e240-4bb2-8dec-f62d0cbe5ec8",
+      
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "1332e9cb-96be-4e67-9f6d-5ab894662c9b",
+              "leftValue": "={{ $json.message.from.id }}",
+              "rightValue": 5442912641,
+              "operator": {
+                "type": "number",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        224,
+        0
+      ],
+      "id": "eecd9272-b61a-4f79-9bef-029138f842fc",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "bf53b56c-984c-4856-af77-492dc31356df",
+              "name": "message",
+              "value": "={{ $json.message.text }}",
+              "type": "string"
+            },
+            {
+              "id": "73e8a652-c44b-4204-8d55-c2d8528d9d80",
+              "name": "user_id",
+              "value": "={{ $json.message.from.id}}",
+              "type": "number"
+            },
+            {
+              "id": "a139c63c-e8bf-46ee-8592-d5b1a7e8796a",
+              "name": "chat_id",
+              "value": "={{ $json.message.chat.id }}",
+              "type": "number"
+            },
+            {
+              "id": "b509a0a6-361d-4829-bc9c-f47408bb9a7c",
+              "name": "date",
+              "value": "={{ $now.toISODate() }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        448,
+        -96
+      ],
+      "id": "e9d38bd7-c2bc-4510-ae31-caa8cd60d1cc",
+      "name": "Edit Fields"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Telegram Trigger": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  
+  "nodeGroups": [],
+  "id": "VdQqGEVlOiaCvlmD",
+  "tags": []
+}

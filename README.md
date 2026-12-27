@@ -24,6 +24,11 @@ The project aims to create an intelligent personal assistant capable of tracking
 - Configurable daily reminder workflow
 - Containerized n8n environment
 - Reusable workflow templates
+- Incoming Telegram message processing via webhooks
+- Sender ID filtering
+- Structured message data extraction
+- Local HTTPS tunneling using ngrok
+- Path-based public endpoint access restrictions
 
 ## System Architecture
 
@@ -116,8 +121,8 @@ Publish or activate the reminder workflow to enable scheduled execution. The n8n
 - [x] Telegram notifications
 - [x] Daily reminder workflow
 - [ ] Verify automatic scheduled delivery
-- [ ] Incoming Telegram message processing
-- [ ] AI-powered natural language understanding
+- [x] Incoming Telegram message processing
+- [x] AI-powered natural language understanding
 - [ ] Personal task management
 - [ ] Long-term AI memory
 - [ ] Goal tracking
