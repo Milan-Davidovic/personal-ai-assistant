@@ -30,6 +30,20 @@ The project aims to create an intelligent personal assistant capable of tracking
 - Local HTTPS tunneling using ngrok
 - Path-based public endpoint access restrictions
 
+
+### AI-Powered Activity Tracking
+
+- Natural language processing using Google Gemini
+- Structured JSON output with schema validation
+- Dynamic prompting and one-shot prompting
+- Activity data validation and sanitization
+- Secure Telegram webhook authentication
+- Telegram user and chat ID filtering
+- Automatic activity persistence in Supabase
+- Real-time Telegram confirmation messages
+- Handling incomplete or invalid activity messages
+
+
 ## System Architecture
 
 ```mermaid
