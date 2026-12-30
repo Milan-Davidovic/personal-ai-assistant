@@ -1,4 +1,3 @@
-
 # Personal AI Assistant & Productivity Tracker
 
 A personal productivity automation system built with n8n, Supabase, Telegram, and JavaScript.
@@ -30,7 +29,6 @@ The project aims to create an intelligent personal assistant capable of tracking
 - Local HTTPS tunneling using ngrok
 - Path-based public endpoint access restrictions
 
-
 ### AI-Powered Activity Tracking
 
 - Natural language processing using Google Gemini
@@ -42,7 +40,6 @@ The project aims to create an intelligent personal assistant capable of tracking
 - Automatic activity persistence in Supabase
 - Real-time Telegram confirmation messages
 - Handling incomplete or invalid activity messages
-
 
 ## System Architecture
 
@@ -155,6 +152,24 @@ This project demonstrates practical experience with:
 - Event-driven automation
 - Containerization
 - AI assistant architecture
+
+### Latest Development Progress
+
+- Telegram update deduplication and idempotency
+- Database error handling and duplicate detection
+- Persistent conversation memory using Supabase
+- Context-aware AI activity extraction
+- Multi-turn activity completion
+- Original activity date preservation
+
+### Work in Progress
+
+- Safe cleanup of completed pending activities
+- Upsert support for pending activities
+- End-to-end conversation memory testing
+- Daily and weekly productivity reports
+- Task and goal management
+- Cloud deployment
 
 ## Project Status
 
